@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'ÉLITE | المتجر الرسمي</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style></style>
+  </head>
+  <body class="text-black">
+    <!-- Header -->
+    <header
+      class="fixed top-0 w-full z-[100] bg-white/90 backdrop-blur-md border-b border-gray-100 py-4 px-6 flex justify-between items-center"
+    >
+      <div
+        id="cart-icon-container"
+        class="relative cursor-pointer p-2"
+        onclick="toggleCart()"
+      >
+        <i class="fa-solid fa-bag-shopping text-2xl"></i>
+        <span
+          id="cart-count"
+          class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-bold"
+          >0</span
+        >
+      </div>
+      <div
+        class="text-xl font-bold tracking-[0.2em] uppercase flex-1 text-center"
+      >
+        L'ÉLITE
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="slider-container">
+      <div class="slide active">
+        <img
+          src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=1600"
+          alt="عطور راقية"
+        />
+        <div
+          class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center px-4"
+        >
+          <h1
+            class="text-5xl md:text-7xl font-bold mb-4 italic tracking-widest"
+          >
+            L'ÉLITE
+          </h1>
+          <p
+            class="text-lg md:text-xl font-light tracking-widest opacity-90 mb-6"
+          >
+            الرقي في كل قطرة
+          </p>
+          <button
+            onclick="scrollToProducts()"
+            class="bg-white text-black px-10 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-2xl"
+          >
+            تسوق الآن
+          </button>
+        </div>
+      </div>
+      <div class="slide">
+        <img
+          src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=1600"
+          alt="منتجات عطرية"
+        />
+        <div
+          class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center px-4"
+        >
+          <h1
+            class="text-5xl md:text-7xl font-bold mb-4 italic tracking-widest"
+          >
+            مجموعتنا الفاخرة
+          </h1>
+          <p
+            class="text-lg md:text-xl font-light tracking-widest opacity-90 mb-6"
+          >
+                 
+          </p>
+          <button
+            onclick="scrollToProducts()"
+            class="bg-white text-black px-10 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-2xl"
+          >
+            اكتشف المجموعة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav
+      id="store-start"
+      class="max-w-7xl mx-auto pt-16 px-4 flex justify-center gap-6 overflow-x-auto pb-6 no-scrollbar"
+    >
+      <button
+        onclick="filterProducts('all', event)"
+        class="tab-btn active text-sm font-bold uppercase border-b-2 border-black pb-2 transition-all"
+      >
+        الكل
+      </button>
+      <button
+        onclick="filterProducts('special', event)"
+        class="tab-btn text-sm font-bold uppercase text-gray-400 pb-2 transition-all hover:text-black"
+      >
+        خلطاتنا الخاصة
+      </button>
+      <button
+        onclick="filterProducts('global', event)"
+        class="tab-btn text-sm font-bold uppercase text-gray-400 pb-2 transition-all hover:text-black"
+      >
+        عطور عالمية
+      </button>
+    </nav>
+
+    <!-- Product Grid -->
+    <main class="max-w-7xl mx-auto py-12 px-4">
+      <div
+        id="product-container"
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      >
+        <!-- سيتم حقن المنتجات هنا -->
+      </div>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div
+      id="cart-drawer"
+      class="fixed top-0 right-0 h-full w-full md:w-[420px] bg-white z-[300] shadow-2xl translate-x-full transition-transform duration-500 flex flex-col"
+    >
+      <div
+        class="p-6 border-b flex justify-between items-center bg-white sticky top-0 z-10"
+      >
+        <h2 class="font-bold text-lg uppercase tracking-wider">
+          سلة المشتريات
+        </h2>
+        <button
+          onclick="toggleCart()"
+          class="w-12 h-12 bg-gray-100 text-black rounded-full flex items-center justify-center text-2xl hover:bg-black hover:text-white transition-all shadow-md"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cart-list" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <div class="p-6 bg-gray-50 space-y-4">
+        <textarea
+          id="order-notes"
+          class="w-full p-4 text-sm border rounded-2xl focus:outline-none"
+          rows="2"
+          placeholder="ملاحظات إضافية..."
+        ></textarea>
+
+        <button
+          onclick="getLocation()"
+          class="w-full py-3 text-[11px] font-bold uppercase border border-dashed border-gray-400 rounded-2xl flex items-center justify-center gap-2 bg-white transition-all active:scale-95"
+        >
+          <i class="fa-solid fa-location-dot text-red-500"></i>
+          <span id="location-text">مشاركة موقع التوصيل الحالي</span>
+        </button>
+
+        <div class="flex gap-2">
+          <input
+            id="coupon-input"
+            type="text"
+            class="flex-1 p-3 text-sm border rounded-2xl focus:border-black outline-none"
+            placeholder="كود الخصم"
+          />
+          <button
+            onclick="applyCoupon()"
+            class="bg-black text-white px-6 rounded-2xl text-xs uppercase font-bold transition-all active:scale-95"
+          >
+            تطبيق
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 bg-black text-white rounded-t-[2.5rem]">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-xs opacity-60 font-light">الإجمالي النهائي</span>
+          <span id="final-total" class="text-3xl font-bold tracking-tight"
+            >$ 0</span
+          >
+        </div>
+        <button
+          onclick="checkout()"
+          class="w-full bg-green-600 hover:bg-green-700 py-5 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all active:scale-95 shadow-lg"
+        >
+          <i class="fab fa-whatsapp text-2xl"></i> إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 z-[400] bg-black/70 hidden items-center justify-center p-6 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white w-full max-w-sm rounded-[2.5rem] p-10 text-center relative shadow-2xl"
+      >
+        <h3 id="m-title" class="text-2xl font-bold mb-4"></h3>
+        <p id="m-desc" class="text-gray-500 text-sm mb-8 leading-relaxed"></p>
+        <div id="m-price" class="text-3xl font-bold text-black mb-6"></div>
+        <p class="text-gray-400 text-[10px] mb-8 font-bold italic">* *</p>
+        <button
+          onclick="closeDetails()"
+          class="w-full py-4 bg-gray-100 rounded-2xl font-bold text-xs uppercase tracking-widest"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <!-- Footer with Social Media -->
+    <footer class="bg-white border-t border-gray-100 py-16 px-6">
+      <div
+        class="max-w-7xl mx-auto flex flex-col items-center gap-8 text-center"
+      >
+        <div class="text-2xl font-bold tracking-[0.4em] uppercase italic">
+          L'ÉLITE
+        </div>
+
+        <!-- روابط التواصل الاجتماعي -->
+        <div class="flex justify-center gap-8">
+          <a
+            href="https://www.tiktok.com"
+            target="_blank"
+            class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-xl hover:bg-black hover:text-white transition-all"
+          >
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-xl hover:bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 hover:text-white transition-all"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a
+            href="https://wa.me/96170123456"
+            target="_blank"
+            class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-xl hover:bg-green-500 hover:text-white transition-all"
+          >
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <p
+          class="text-gray-400 text-[10px] tracking-[0.3em] uppercase font-light"
+        >
+          Elite Perfumes & Co. © 2024
+        </p>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

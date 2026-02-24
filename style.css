@@ -1,0 +1,128 @@
+    body {
+        font-family: "Cairo", sans-serif;
+        background-color: #fff;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .slider-container {
+        position: relative;
+        height: 65vh;
+        width: 100%;
+        overflow: hidden;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .slide.active {
+        opacity: 1;
+      }
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @keyframes cartShake {
+        0% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.2) rotate(-10deg);
+        }
+        50% {
+          transform: scale(1.2) rotate(10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .shake-active {
+        animation: cartShake 0.4s ease-in-out;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid #f3f4f6;
+        border-radius: 1.5rem;
+        padding: 12px;
+        transition: transform 0.3s ease;
+      }
+
+      .product-image-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1/1.2;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #f9fafb;
+      }
+
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        flex: 1;
+        height: 44px;
+      }
+
+      .qty-btn {
+        flex: 1;
+        height: 100%;
+        background: #f9fafb;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      .qty-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      #toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        z-index: 1000;
+        display: none;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
